@@ -19,7 +19,7 @@ test.describe('Filtro de registros em tabela', () => {
     await expect(linhaDoFrank).toContainText('fbach@yahoo.com');
   });
 
-  test('filtra por coluna de e-mail com regex, sem diferenciar maiúsculas @regression', async ({ page }) => {
+  test('filtra por coluna de e-mail com regex, sem diferenciar maiúsculas de minúsculas @regression', async ({ page }) => {
     await page.goto('/tables');
 
     const linhas = page.locator('#table1 tbody tr');

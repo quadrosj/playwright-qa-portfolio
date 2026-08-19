@@ -43,7 +43,7 @@ npx playwright test --grep "@smoke"   # só o essencial, gate de PR
 
 ## Padrões aplicados na suíte
 
-- **`test.step`** estrutura cada fase do teste como uma árvore navegável no relatório HTML, uma falha aponta pra qual fase quebrou, não só pra um número de linha
+- **`test.step`** estrutura cada fase do teste como uma árvore navegável no relatório HTML, uma falha mostra qual fase quebrou, não só um número de linha
 - **`testInfo.attach`** anexa evidência (screenshot, JSON) no relatório, no lugar de `console.log`, que não aparece nele
 - **`expect.soft`** coleta múltiplas falhas de validação de uma vez, com um `expect(test.info().errors).toHaveLength(0)` como trava final obrigatória
 - **Helper "caixa fechada" (`box: true`)** agrupa passos internos de login usados só como pré-condição, uma falha aponta pra quem chamou o helper, não pra dentro dele
