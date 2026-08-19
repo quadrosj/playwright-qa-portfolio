@@ -14,5 +14,8 @@
 | RF-10 | Bloqueio de valor fora do limite seguro | Alta | `tests/e2e/aplicacoes/registrar-aplicacao.spec.ts` | Modelo, pendente de alvo real |
 | RF-11 | Indicador de pendência offline | Alta | `tests/e2e/sincronizacao/sync-offline-online.spec.ts` | Modelo, pendente de alvo real |
 | RF-12 | Sincronização automática ao reconectar | Alta | `tests/e2e/sincronizacao/sync-offline-online.spec.ts` | Modelo, pendente de alvo real |
+| RF-13 | Validação completa do formulário (soft assertions) | Média | `tests/e2e/auth/login.spec.ts` | Cobrido |
+| RF-14 | Localizar registro em tabela por conteúdo, não posição | Alta | `tests/e2e/tabela/filtrar-registro.spec.ts` | Cobrido |
+| RF-15 | BVA: limite superior da partição válida de recurso (id 100/101) | Alta | `tests/api/registros.spec.ts` | Cobrido |
 
 Revisar esta matriz a cada sprint. Todo fluxo crítico sem linha correspondente aqui é uma lacuna visível, não uma surpresa depois.

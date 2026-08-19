@@ -6,10 +6,13 @@
     "test": "playwright test",
     "test:smoke": "playwright test --grep @smoke",
     "test:critical": "playwright test --grep @critical",
+    "typecheck": "tsc --noEmit",
     "report": "playwright show-report"
   },
   "devDependencies": {
     "@playwright/test": "^1.47.0",
-    "dotenv": "^16.4.5"
+    "@types/node": "^26.2.0",
+    "dotenv": "^16.4.5",
+    "typescript": "^5.6.2"
   }
 }

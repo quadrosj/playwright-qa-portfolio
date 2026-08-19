@@ -6,7 +6,7 @@ import { test } from '@playwright/test';
 // incluindo o caso de borda de rede instável no momento do envio.
 
 test.describe('Registro de ocorrência em campo', () => {
-  test.fixme('registra ocorrência com dados válidos @critical', async ({ page }) => {
+  test.fixme('registra ocorrência com dados válidos @critical', async () => {
     // 1. autenticar (reaproveitando storageState)
     // 2. navegar até a área/talhão de teste (via fixture de seed de dado)
     // 3. preencher tipo de ocorrência, nível, e anexar evidência (foto)

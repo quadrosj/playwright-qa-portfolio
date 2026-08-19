@@ -4,21 +4,55 @@ on:
   pull_request:
 
 jobs:
-  smoke:
+  type-check:
+    # Falha rápida: checagem de tipos custa segundos, roda antes de instalar
+    # navegador e rodar teste, que custa minutos.
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+          cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps
+      - run: npm run typecheck
+
+  smoke:
+    needs: type-check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      # Cache dos binários de navegador do Playwright, não muda entre commits
+      # que não tocam na versão do @playwright/test.
+      - name: Cache de navegadores do Playwright
+        id: cache-playwright
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-browsers-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+
+      - name: Instala navegadores (só no cache miss)
+        if: steps.cache-playwright.outputs.cache-hit != 'true'
+        run: npx playwright install --with-deps chromium
+
+      - name: Instala só as dependências de sistema (cache hit)
+        if: steps.cache-playwright.outputs.cache-hit == 'true'
+        run: npx playwright install-deps chromium
+
       - run: npx playwright test --grep "@smoke"
         env:
           BASE_URL: ${{ secrets.BASE_URL }}
           API_BASE_URL: ${{ secrets.API_BASE_URL }}
           TEST_USER: ${{ secrets.TEST_USER }}
           TEST_PASSWORD: ${{ secrets.TEST_PASSWORD }}
+
       - uses: actions/upload-artifact@v4
         if: failure()
         with:

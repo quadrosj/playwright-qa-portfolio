@@ -41,6 +41,16 @@ npx playwright test              # suíte completa
 npx playwright test --grep "@smoke"   # só o essencial, gate de PR
 ```
 
+## Padrões aplicados na suíte
+
+- **`test.step`** estrutura cada fase do teste como uma árvore navegável no relatório HTML, uma falha aponta pra qual fase quebrou, não só pra um número de linha
+- **`testInfo.attach`** anexa evidência (screenshot, JSON) no relatório, no lugar de `console.log`, que não aparece nele
+- **`expect.soft`** coleta múltiplas falhas de validação de uma vez, com um `expect(test.info().errors).toHaveLength(0)` como trava final obrigatória
+- **Helper "caixa fechada" (`box: true`)** agrupa passos internos de login usados só como pré-condição, uma falha aponta pra quem chamou o helper, não pra dentro dele
+- **`.filter({ hasText })`** localiza registro por conteúdo, não por posição (`nth`), sobrevive a reordenação de lista/tabela
+- **Análise de Valor Limite (ISTQB)**: testes nomeados explicitamente pela técnica usada, cobrindo o limite exato da partição válida de um recurso, não só "existe" e "não existe" de forma genérica
+- **CI com cache de navegador e verificação de tipos antes do teste** (fail fast: erro de tipo custa segundos, não minutos)
+
 ## Segurança
 
 - Nenhuma credencial real versionada, `.env.example` documenta as variáveis esperadas
